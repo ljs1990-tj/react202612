@@ -1,0 +1,15 @@
+import { Link } from 'react-router-dom';
+
+function Menu() {
+    console.log("test");
+  return (
+    <nav style={{ margin: "30px", fontSize: "40px" }}>
+      <ul>
+        <li><Link to="/useEffect1">useEffect1.js</Link></li>
+        {/* <li><Link to="/state">State.js</Link></li> */}
+      </ul>
+    </nav>
+  );
+}
+
+export default Menu;

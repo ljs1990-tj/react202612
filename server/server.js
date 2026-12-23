@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const db = require("./db");
+const empRouter = require("./routes/emp");
 
 const app = express();
 app.use(cors());
@@ -19,10 +20,10 @@ app.get("/", async (req, res) => {
 async function startServer(){
     await db.init(); 
     let connection = await db.getConnection();
-    // userRouter.setConnection(connection);
+    empRouter.setConnection(connection);
     
     // 라우팅
-    // app.use("/user", userRouter);
+    app.use("/emp", empRouter);
 
     app.listen(3000, () => {
         console.log('Server is running on port 3000');

@@ -4,7 +4,7 @@ oracledb.fetchAsString = [oracledb.CLOB];
 const dbConfig = {
     user: 'system',
     password: 'test12#$',
-    connectString: '192.168.30.3:1521/xe',
+    connectString: '192.168.30.14:1521/xe',
     poolMin: 1,
     poolMax: 100,
     poolIncrement: 1
