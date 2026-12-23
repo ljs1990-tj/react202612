@@ -28,6 +28,7 @@ function EmpList(){
                         <th>직급</th>
                         <th>급여</th>
                         <th>삭제</th>
+                        <th>수정</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -56,6 +57,9 @@ function EmpList(){
                                         getUserList();
                                     });
                             }}>삭제</button></td>
+                            <td><button onClick={()=>{
+                                navigate(`/emp/edit/${item.EMPNO}`)
+                            }}>수정</button></td>
                         </tr>
                     })}
                 </tbody>

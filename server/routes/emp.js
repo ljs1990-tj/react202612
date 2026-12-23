@@ -127,4 +127,25 @@ router.post('/', async (req, res) => {
   }
 });
 
+router.put('/:empNo', async (req, res) => {
+  const { empNo } = req.params;
+  const { eName, job, sal, deptNo } = req.body;
+
+  try {
+    await connection.execute(
+      `UPDATE EMP SET ENAME = :eName, JOB = :job, SAL = :sal, DEPTNO = :deptNo WHERE EMPNO = :empNo`,
+      [ eName, job, sal, deptNo, empNo ],
+      { autoCommit: true }
+    );
+    res.json({
+        result : "success",
+        message : "추가되었습니다."
+    });
+  } catch (error) {
+    console.error('Error executing delete', error);
+    res.status(500).send('Error executing delete');
+  }
+});
+
+
 module.exports = router;

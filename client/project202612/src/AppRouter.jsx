@@ -5,6 +5,7 @@ import App from './day2/App7';
 import EmpList from './day2/EmpList';
 import EmpView from './day2/EmpView';
 import EmpAdd from './day2/EmpAdd';
+import EmpEdit from './day2/EmpEdit';
 
 
 function AppRouter() {
@@ -17,6 +18,7 @@ function AppRouter() {
         <Route path="/emp/list" element={<EmpList />} />
         <Route path="/emp/add" element={<EmpAdd />} />
         <Route path="/emp/view/:empNo" element={<EmpView />} />
+        <Route path="/emp/edit/:empNo" element={<EmpEdit />} />
       </Routes>
     </BrowserRouter>
   );
