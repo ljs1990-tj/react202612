@@ -108,4 +108,23 @@ router.delete('/:empNo', async (req, res) => {
   }
 });
 
+router.post('/', async (req, res) => {
+  const { empNo, eName, job, sal, deptNo } = req.body;
+
+  try {
+    await connection.execute(
+      `INSERT INTO EMP(EMPNO, ENAME, JOB, SAL, DEPTNO) VALUES(:empNo, :eName, :job, :sal, :deptNo)`,
+      [ empNo, eName, job, sal, deptNo ],
+      { autoCommit: true }
+    );
+    res.json({
+        result : "success",
+        message : "추가되었습니다."
+    });
+  } catch (error) {
+    console.error('Error executing delete', error);
+    res.status(500).send('Error executing delete');
+  }
+});
+
 module.exports = router;
