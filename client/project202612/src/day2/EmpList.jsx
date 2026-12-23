@@ -61,6 +61,11 @@ function EmpList(){
                 </tbody>
             </table>
         </div>
+        <div>
+            <button onClick={()=>{
+                navigate("/emp/add");
+            }}>사원 등록</button>
+        </div>
     </>
 
 }
