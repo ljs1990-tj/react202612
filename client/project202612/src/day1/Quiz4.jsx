@@ -14,8 +14,11 @@ function App() {
     });
 
     const nextId = useRef(4);
+    
     function handleChange(e) {
         const { name, value } = e.target;
+        // const name = e.target.name;
+        // const value = e.target.name;
 
         setStudent({
             ...student,
@@ -55,7 +58,7 @@ function App() {
             )
         );
     }
-
+    
     return (
         <div>
             <h2>학생 관리 프로그램</h2>
