@@ -8,6 +8,7 @@ function Menu() {
         <li><Link to="/useEffect1">useEffect1.js</Link></li>
         <li><Link to="/emp/list">Emp 리스트 실습</Link></li>
         <li><Link to="/input">input 검증</Link></li>
+        <li><Link to="/custom-hook3">커스텀 hook</Link></li>
         {/* <li><Link to="/state">State.js</Link></li> */}
       </ul>
     </nav>

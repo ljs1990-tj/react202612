@@ -6,6 +6,7 @@ import EmpList from './day2/EmpList';
 import EmpView from './day2/EmpView';
 import EmpAdd from './day2/EmpAdd';
 import EmpEdit from './day2/EmpEdit';
+import CustomHook3 from './day3/CustomHook3';
 
 
 function AppRouter() {
@@ -19,6 +20,8 @@ function AppRouter() {
         <Route path="/emp/add" element={<EmpAdd />} />
         <Route path="/emp/view/:empNo" element={<EmpView />} />
         <Route path="/emp/edit/:empNo" element={<EmpEdit />} />
+
+        <Route path="/custom-hook3" element={<CustomHook3 />} />
       </Routes>
     </BrowserRouter>
   );
