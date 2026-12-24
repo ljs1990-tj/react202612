@@ -11,6 +11,9 @@ function Menu() {
         <li><Link to="/custom-hook3">커스텀 hook</Link></li>
 
         <li><Link to="/login">로그인</Link></li>
+        <li><Link to="/context2">useContext</Link></li>
+
+        <li><Link to="/stu/list">학생목록</Link></li>
         {/* <li><Link to="/state">State.js</Link></li> */}
       </ul>
     </nav>

@@ -9,6 +9,9 @@ import EmpEdit from './day2/EmpEdit';
 import CustomHook3 from './day3/CustomHook3';
 import Login from './day3/Login';
 import Register from './day3/Register';
+import Context2 from './day3/Context3';
+import List from './student/List';
+import View from './student/View';
 
 
 function AppRouter() {
@@ -27,6 +30,10 @@ function AppRouter() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/context2" element={<Context2 />} />
+
+        <Route path="/stu/list" element={<List />} />
+        <Route path="/stu/view/:stuNo" element={<View />} />
       </Routes>
     </BrowserRouter>
   );
