@@ -7,6 +7,7 @@ import {
 import LockRoundedIcon from '@mui/icons-material/LockRounded';
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
 import VisibilityOffRoundedIcon from '@mui/icons-material/VisibilityOffRounded';
+import { useNavigate } from 'react-router-dom';
 
 // 아이디와 비밀번호 입력창에 똑같이 적용할 디자인입니다.
 const inputStyle = {
@@ -23,6 +24,7 @@ const inputStyle = {
 };
 
 function Login({ onLogin }) {
+  const navigate = useNavigate();
   // 아이디와 비밀번호를 저장합니다.
   const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
@@ -132,7 +134,10 @@ function Login({ onLogin }) {
               로그인
             </Button>
             <Typography sx={{ fontSize: 16, color: '#74788c' }}>
-                아이디가 없으시다면? <Link href="/register">클릭!</Link>
+                아이디가 없으시다면? <Link href="/" onClick={(e)=>{
+                    e.preventDefault();
+                    navigate("/register");
+                }}>클릭!</Link>
             </Typography>
             {/* 서버에 연결하기 전에는 안내 메시지만 표시합니다. */}
             {notice && (
