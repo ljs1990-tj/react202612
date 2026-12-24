@@ -8,6 +8,7 @@ import EmpAdd from './day2/EmpAdd';
 import EmpEdit from './day2/EmpEdit';
 import CustomHook3 from './day3/CustomHook3';
 import Login from './day3/Login';
+import Register from './day3/Register';
 
 
 function AppRouter() {
@@ -25,6 +26,7 @@ function AppRouter() {
         <Route path="/custom-hook3" element={<CustomHook3 />} />
 
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
     </BrowserRouter>
   );

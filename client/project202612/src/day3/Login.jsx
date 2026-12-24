@@ -1,6 +1,6 @@
 import { Box, Stack, TextField, Button, Typography } from "@mui/material";
 
-function Login(){
+function Login() {
     return <>
         <Box
             sx={{
@@ -12,25 +12,25 @@ function Login(){
                 borderRadius: 3,
                 boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
             }}
-            >
+        >
             <Typography variant="h6" fontWeight="bold" mb={3} textAlign="center">
                 로그인
             </Typography>
 
             <Stack spacing={2.5}>
                 <TextField
-                fullWidth
-                size="small"
-                label="아이디"
-                variant="outlined"
+                    fullWidth
+                    size="small"
+                    label="아이디"
+                    variant="outlined"
                 />
 
                 <TextField
-                fullWidth
-                size="small"
-                label="비밀번호"
-                type="password"
-                variant="outlined"
+                    fullWidth
+                    size="small"
+                    label="비밀번호"
+                    type="password"
+                    variant="outlined"
                 />
 
                 <Button
@@ -44,7 +44,7 @@ function Login(){
                         fontWeight: "bold",
                     }}
                 >
-                로그인
+                    로그인
                 </Button>
             </Stack>
         </Box>
