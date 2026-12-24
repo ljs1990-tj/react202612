@@ -37,13 +37,23 @@ function Login({ onLogin }) {
   const fnLogin = (e) => {
     e.preventDefault(); // 화면이 새로고침되지 않도록 합니다.
 
+    fetch(`http://localhost:3000/user/login`, {
+      method : "POST",
+      headers : {"Content-type" : "application/json"},
+      body : JSON.stringify({userId, pwd : password})
+    })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+      })
+
     // 부모 컴포넌트에서 로그인 함수를 전달했다면 실행합니다.
-    if (onLogin) {
-      onLogin({ userId, password });
-    } else {
-      // 아직 서버와 연결하지 않았다는 안내를 표시합니다.
-      setNotice(true);
-    }
+    // if (onLogin) {
+    //   onLogin({ userId, password });
+    // } else {
+    //   // 아직 서버와 연결하지 않았다는 안내를 표시합니다.
+    //   setNotice(true);
+    // }
   };
 
   return (
@@ -119,6 +129,7 @@ function Login({ onLogin }) {
 
             {/* 로그인 버튼: 마우스를 올리면 색상이 진해지고 조금 위로 움직입니다. */}
             <Button type="submit" fullWidth variant="contained" disableElevation
+              // onClick={fnLogin}
               sx={{
                 py: 1.7, borderRadius: '14px', fontSize: 16,
                 fontWeight: 700, textTransform: 'none', color: '#fff',

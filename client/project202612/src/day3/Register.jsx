@@ -107,6 +107,7 @@ function Register({ onRegister }) {
                         <Typography sx={{ fontSize: 14, color: userId.length >= 4 && idCheck ? "blue" : "red" }}>
                             {userId != "" && (userId.length < 4 ? "아이디는 4글자이상 입니다." : idCheck ? "사용 가능한 아이디 입니다." : "이미 사용중인 아이디 입니다.")}
                         </Typography>
+                        
                         {/* 2. 비밀번호 입력창: 눈 모양 버튼으로 표시/숨김 */}
 
                         <TextField fullWidth required label="비밀번호"
