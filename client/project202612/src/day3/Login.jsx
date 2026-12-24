@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import {
   Alert, Box, Stack, TextField, Button, Typography,
-  Paper, IconButton, InputAdornment
+  Paper, IconButton, InputAdornment,
+  Link
 } from '@mui/material';
 import LockRoundedIcon from '@mui/icons-material/LockRounded';
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
@@ -130,7 +131,9 @@ function Login({ onLogin }) {
               }}>
               로그인
             </Button>
-
+            <Typography sx={{ fontSize: 16, color: '#74788c' }}>
+                아이디가 없으시다면? <Link href="/register">클릭!</Link>
+            </Typography>
             {/* 서버에 연결하기 전에는 안내 메시지만 표시합니다. */}
             {notice && (
               <Alert severity="info" sx={{ borderRadius: '12px' }}>
