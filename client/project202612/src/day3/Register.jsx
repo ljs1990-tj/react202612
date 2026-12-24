@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
     Alert, Box, Button, FormControl, FormControlLabel, FormLabel,
     IconButton, InputAdornment, Paper, Radio, RadioGroup, Stack,
@@ -7,7 +7,7 @@ import {
 import PersonAddAlt1RoundedIcon from '@mui/icons-material/PersonAddAlt1Rounded';
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
 import VisibilityOffRoundedIcon from '@mui/icons-material/VisibilityOffRounded';
-
+import { useNavigate } from 'react-router-dom';
 // 모든 입력창에 적용할 공통 디자인입니다.
 const inputStyle = {
     '& .MuiOutlinedInput-root': {
@@ -23,6 +23,7 @@ const inputStyle = {
 };
 
 function Register({ onRegister }) {
+    const navigate = useNavigate();
     // 사용자가 입력한 4가지 값을 각각 저장합니다.
     const [userId, setUserId] = useState('');
     const [password, setPassword] = useState('');
@@ -32,6 +33,8 @@ function Register({ onRegister }) {
     // 비밀번호를 화면에서 보여줄지 결정합니다.
     const [showPassword, setShowPassword] = useState(false);
     const [notice, setNotice] = useState(false);
+
+    const [idCheck, setIdCheck] = useState(true);
 
     // 회원가입 버튼을 누르면 실행됩니다.
     const fnRegister = (e) => {
@@ -49,6 +52,14 @@ function Register({ onRegister }) {
             setNotice(true);
         }
     };
+
+    useEffect(()=>{
+        fetch(`http://localhost:3000/user/check?userId=${userId}`)
+            .then(res => res.json())
+            .then(data => {
+                setIdCheck(data.result);
+            });
+    }, [userId]);
 
     return (
         // 전체 화면: 부드러운 그라데이션 배경
@@ -93,8 +104,11 @@ function Register({ onRegister }) {
                             placeholder="사용할 아이디를 입력하세요"
                             value={userId} onChange={(e) => setUserId(e.target.value)}
                             autoComplete="username" sx={inputStyle} />
-
+                        <Typography sx={{ fontSize: 14, color: userId.length >= 4 && idCheck ? "blue" : "red" }}>
+                            {userId != "" && (userId.length < 4 ? "아이디는 4글자이상 입니다." : idCheck ? "사용 가능한 아이디 입니다." : "이미 사용중인 아이디 입니다.")}
+                        </Typography>
                         {/* 2. 비밀번호 입력창: 눈 모양 버튼으로 표시/숨김 */}
+
                         <TextField fullWidth required label="비밀번호"
                             placeholder="비밀번호를 입력하세요"
                             type={showPassword ? 'text' : 'password'}
@@ -153,7 +167,24 @@ function Register({ onRegister }) {
                         {/* 회원가입 버튼 */}
                         <Button type="submit" fullWidth variant="contained" disableElevation
                             onClick={()=>{
-                                console.log(userId, password, name, gender);
+                                if(password.length < 4){
+                                    alert("비밀번호 4글자이상!");
+                                    return;
+                                }
+                                // console.log(userId, password, name, gender);
+                                fetch(`http://localhost:3000/user/join`, {
+                                    method : "POST",
+                                    headers : {"Content-type" : "application/json"},
+                                    body : JSON.stringify({
+                                        userId, pwd : password, userName : name, gender
+                                    }) 
+                                })
+                                    .then(res => res.json())
+                                    .then(data => {
+                                        alert("가입 ㅊㅋ");
+                                        navigate("/login");
+
+                                    })
                             }}
                             sx={{
                                 py: 1.7, borderRadius: '14px', fontSize: 16, fontWeight: 700,
